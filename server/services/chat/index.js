@@ -10,6 +10,12 @@ const port = process.env.PORT
 
 const app = express()
 
+app.use(cors({
+    origin:process.env.FRONTEND_URL,
+    credentials: true
+}))
+
+
 app.use(express.json())
 app.use("/", router)
 
@@ -17,10 +23,6 @@ app.get("/", (req,res)=> {
     res.json({message: "hello from chat"})
 })
 
-app.use(cors({
-    origin:process.env.FRONTEND_URL,
-    credentials: true
-}))
 
 app.use(cookieParser())
 

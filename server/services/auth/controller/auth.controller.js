@@ -9,7 +9,7 @@ export const login = async (req, res) => {
     try {
         const {token} = req.body
         const decoded = await getAuth(app).verifyIdToken(token)
-        let user = User.findOne(
+        let user = await User.findOne(
             {
                 firebaseUid: decoded.uid
             }
@@ -46,7 +46,7 @@ export const login = async (req, res) => {
 
 export const logOut = async (req, res) => {
     try {
-        const sessionId = req.cookie?.session
+        const sessionId = req.cookies?.session
         await redis.del(`session-${sessionId}`)
 
         res.clearCookie("session")

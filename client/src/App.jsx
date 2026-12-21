@@ -10,7 +10,9 @@ function App() {
   useEffect(() => {
     const getUser = async () => {
       const data = await getCurrentUser()
-      dispatch(setUserdata(data))
+      if (data) {
+        dispatch(setUserdata(data))
+      }
     }
     getUser()
   }, [])
