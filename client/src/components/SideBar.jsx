@@ -1,4 +1,4 @@
-import  { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Coins, LogOut, MessageSquare, PanelLeftIcon, PanelRight, PenSquare, Plus, PlusIcon, User } from 'lucide-react'
 import { getConversation } from '../features/getConversations.js'
 import { addConversation, setConversations, setSelectedConversation } from '../redux/conversationSlice.js'
@@ -64,6 +64,20 @@ function SideBar() {
           })}
         </div>
 
+
+        <div className="relative shrink-0">
+          {
+            (userData?.avatar || !imageError)
+              ? <img
+                className='w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25'
+                src={userData?.avatar} alt="Image" onError={() => setImageError(true)} />
+              :
+              <div className='w-9 h-9 rounded-[10px] object-cover border-2 border-indigo-500/25'>
+                <User size={15} className='text-slate-400' />
+              </div>
+          }
+        </div>
+
       </div>
     )
   }
@@ -116,7 +130,7 @@ function SideBar() {
             const isActive = selectedConversation?._id === conv?._id
             return (
               <div
-                onClick={() => { dispatch(setSelectedConversation(conv)) }}
+                onClick={() => { dispatch(selectedConversation(conv)) }}
                 className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
                 ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]"
                     :
