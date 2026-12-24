@@ -2,20 +2,23 @@ import { createSlice } from "@reduxjs/toolkit";
 
 
 const messageSlice = createSlice({
-    name:"message",
+    name: "message",
     initialState: {
         messages: [],
-        
+
     },
     reducers: {
-         setMessages:(state, action) => {
+        setMessages: (state, action) => {
             state.messages = action.payload
-         }
-    } 
+        },
+        addMessages: (state, action) => {
+            state.messages.push(action.payload)
+        }
+    }
 })
 
 
 
 
-export const  {setMessages} = messageSlice.actions
+export const { setMessages, addMessages } = messageSlice.actions
 export default messageSlice.reducer

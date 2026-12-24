@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Coins, LogOut, MessageSquare, PanelLeftIcon, PanelRight, PenSquare, Plus, PlusIcon, User } from 'lucide-react'
+import { Coins, LogOut, MessageSquare, PanelLeftIcon, PanelRight, PenSquare, Plus, PlusIcon, User, X } from 'lucide-react'
 import { getConversation } from '../features/getConversations.js'
 import { addConversation, setConversations, setSelectedConversation } from '../redux/conversationSlice.js'
 
@@ -9,7 +9,7 @@ import { logOut } from '../features/logOut.js'
 import { setUserdata } from '../redux/userSlice.js'
 
 
-function SideBar() {
+function SideBar({ isMobileOpen, onClose }) {
   const [collapsed, setCollapsed] = useState(false)
   const dispatch = useDispatch()
   const [imageError, setImageError] = useState(false)
@@ -23,21 +23,32 @@ function SideBar() {
     getConv()
   }, [userData?._id])
 
-  const handleCreateConversation = async () => {
-    const data = await createConversation()
-    dispatch(addConversation(data))
-  }
+const handleCreateConversation = async () => {
+    try {
+        const data = await createConversation();
 
-  if (collapsed) {
+        console.log("New conversation:", data);
+
+        dispatch(addConversation(data));
+        dispatch(setSelectedConversation(data));
+        onClose();
+
+    } catch (error) {
+        console.error("Failed to create conversation:", error);
+    }
+}
+  if (collapsed && !isMobileOpen) {
     return (
-      <div className='hidden lg:flex flex-col items-center w-[56px] h-screen bg-[#0d0f14] border-r border-white/[0.06] py-4 gap-1 shrink-0'>
+      <div className='hidden md:flex flex-col items-center w-[56px] h-screen bg-[#0d0f14] border-r border-white/[0.06] py-4 gap-1 shrink-0'>
         <button className='flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer mb-1'
           onClick={() => setCollapsed(false)}>
           <PanelRight />
         </button>
 
         <button className='flex items-center justify-center w-9 h-9 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer'
-          onClick={handleCreateConversation}>
+          onClick={() => {
+            dispatch(setSelectedConversation(null))
+          }}>
           <PlusIcon size={17} />
         </button>
 
@@ -47,7 +58,10 @@ function SideBar() {
             console.log("conversations:", conversations)
             return (
               <div
-                onClick={() => { dispatch(setSelectedConversation(conv)) }}
+                onClick={() => {
+                  dispatch(setSelectedConversation(conv))
+                  onClose()
+                }}
                 className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
                 ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]"
                     :
@@ -84,7 +98,7 @@ function SideBar() {
 
 
   return (
-    <div className='fixed lg:static inset-y-0 left-0 z-50 w-[250px] h-screen shrink-0 bg-[#0df14] border-r border-white/[0.06]'>
+    <div className={`fixed inset-y-0 left-0 z-50 w-[min(250px,85vw)] h-screen shrink-0 bg-[#0d0f14] border-r border-white/[0.06] transition-transform duration-200 md:static md:z-auto md:w-[250px] md:translate-x-0 md:transition-none ${isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
       <div className='flex flex-col h-full'>
         <div className='flex items-center gap-2.5 px-4 py-4 border-b border-white/[0.06] '>
           <div className='hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer'
@@ -94,6 +108,14 @@ function SideBar() {
           <span className='text-[16px] font-semibold text-slate-100 tracking-tight flex-1'>
             x0
           </span>
+          <button
+            type="button"
+            aria-label="Close sidebar"
+            onClick={onClose}
+            className="md:hidden flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/[0.05]"
+          >
+            <X size={16} />
+          </button>
           <span className='text-[10px] font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full tracking-wide'>
             free+
           </span>
@@ -105,7 +127,9 @@ function SideBar() {
         <div className='px-4 pt-4 pb-1'>
           <button className='w-full flex items-center justify-center gap-2 text-sm font-medium text-white bg-linear-to-br from-indigo-500 to-violet-700 rounded-xl py-[10px] border-none cursor-pointer hover:opacity-90 transition-opacity duration-150'
             onClick=
-            {handleCreateConversation}>
+            {() => {
+              dispatch(setSelectedConversation(null))
+            }}>
             <Plus size={15} />
             New Chat
           </button>
@@ -130,7 +154,10 @@ function SideBar() {
             const isActive = selectedConversation?._id === conv?._id
             return (
               <div
-                onClick={() => { dispatch(selectedConversation(conv)) }}
+                onClick={() => {
+                  dispatch(setSelectedConversation(conv))
+                  onClose()
+                }}
                 className={`flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
                 ${isActive ? "bg-indigo-500/10 border-indigo-500/[0.18]"
                     :

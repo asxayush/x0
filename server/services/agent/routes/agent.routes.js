@@ -1,8 +1,10 @@
 import express from 'express'
 import { agent } from '../controllers/agent.controller.js'
 
-const router = express.Router()
+const agentRouter = express.Router()
 
-router.post("/chat", agent)
+agentRouter.post("/chat", agent)
 
-export default router
+
+
+export default agentRouter

@@ -7,7 +7,7 @@ export const createConversation = async (req, res) => {
         const userId = req.headers["x-user-id"]
         console.log( "userId", userId);
         const conversation = await Conversation.create({
-            user: userId
+            userId: userId
         })
 
         return res.status(200).json(conversation)
@@ -22,7 +22,7 @@ export const getConversation = async (req, res) => {
         const userId = req.headers["x-user-id"]
         console.log( "userId", userId);
         const conversations = await Conversation.find({
-            user: userId
+            userId: userId
         }).sort({updatedAt:-1})
 
         return res.status(200).json(conversations)
@@ -48,11 +48,12 @@ export const updateConversation = async (req, res) => {
 
 export const saveMessage = async (req, res) => {
     try {
-        const {conversationId, role, content} = req.body
+        const {conversationId, role, content, images} = req.body
         const message = await Message.create({
             conversationId,
             role,
-            content
+            content,
+            images
         })
 
         return res.status(200).json(message)
@@ -67,7 +68,9 @@ export const getMessages = async (req, res) => {
         const message = await Message.find({
             conversationId: req.params.conversationId
 
-        }).sort({createdAt:-1})
+        })
+
+        console.log("params:", req.params)
 
         return res.status(200).json(message)
     } catch (error) {

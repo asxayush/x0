@@ -1,1 +1,22 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+.markdown-content :not(pre) > code {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.375rem;
+  background: rgb(15 23 42 / 0.9);
+  padding: 0.125rem 0.375rem;
+  color: #c4b5fd;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+.markdown-content pre code {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+  white-space: pre;
+}

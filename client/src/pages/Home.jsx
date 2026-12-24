@@ -1,5 +1,5 @@
 import { signInWithPopup } from 'firebase/auth'
-import React from 'react'
+import { useState } from 'react'
 import { auth, googleProvider } from '../../utils/firebase.js'
 import { FcGoogle } from "react-icons/fc";
 
@@ -13,6 +13,7 @@ import Artifact from '../components/Artifact.jsx';
 function Home() {
   const { userData } = useSelector(state => state.user)
   const dispatch = useDispatch()
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   console.log(userData);
 
 
@@ -36,10 +37,20 @@ function Home() {
 
   }
   return (
-    <div className='h-screen flex bg-black text-white overflow-hidden'>
+    <div className='h-screen min-w-0 flex bg-black text-white overflow-hidden'>
 
-      <SideBar/>
-      <ChatArea/>
+      <SideBar
+        isMobileOpen={mobileSidebarOpen}
+        onClose={() => setMobileSidebarOpen(false)}
+      />
+      {mobileSidebarOpen && (
+        <button
+          aria-label="Close sidebar"
+          className="fixed inset-0 z-40 bg-black/60 md:hidden"
+          onClick={() => setMobileSidebarOpen(false)}
+        />
+      )}
+      <ChatArea onOpenSidebar={() => setMobileSidebarOpen(true)} />
       <Artifact/>
 
       {!userData && (

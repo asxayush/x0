@@ -19,16 +19,14 @@ workflow.addNode("vision", visionAgent)
 workflow.addNode("ppt", pptAgent)
 
 workflow.addEdge("__start__" , "router")
-workflow.addConditionalEdges("router", () => {
-    switch (state,agent) {
+workflow.addConditionalEdges("router", (state) => {
+    switch (state.agent) {
         case "chat":
             return "chat";
         case "search":
             return "search";
         case "coding":
             return "coding";
-        case "chat":
-            return "chat";
         case "pdf": 
             return "pdf";
         case "ppt":

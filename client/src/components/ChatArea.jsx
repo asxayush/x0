@@ -3,18 +3,22 @@ import Nav from './Nav'
 import MessageList from './MessageList'
 import ChatList from './ChatList'
 import { useDispatch, useSelector } from 'react-redux'
-import getMessages from '../features/getMessages'
-import { setMessages } from '../redux/messageSlice'
+import getMessages from '../features/getMessages.js'
+import { setMessages } from '../redux/messageSlice.js'
 
-function ChatArea() {
+function ChatArea({ onOpenSidebar }) {
 
   const {selectedConversation} = useSelector(state=>state.conversation)
  const dispatch = useDispatch()
 
   useEffect(() => {
     const getMesg = async () => {
+
+      
+
       if(selectedConversation){
-        const data = await await getMessages(selectedConversation?._id)
+        if(selectedConversation.title=="New Conversation") return
+        const data =  await getMessages(selectedConversation?._id)
         dispatch(setMessages(data))
       }
       
@@ -23,9 +27,11 @@ function ChatArea() {
   } ,[selectedConversation])
 
   return (
-    <div className='flex-1 flex flex-col'>
-      <Nav />
+    <div className='min-w-0 flex-1 flex flex-col'>
+      <Nav onOpenSidebar={onOpenSidebar} />
+
       <MessageList />
+      
       <ChatList /> 
     </div>
   )

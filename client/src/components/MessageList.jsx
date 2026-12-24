@@ -1,4 +1,3 @@
-import React from 'react'
 import { useSelector } from 'react-redux'
 import MessageBubble from './MessageBubble'
 
@@ -19,20 +18,23 @@ function MessageList() {
           </div>
 
           <div className='flex flex-wrap justify-center gap-2 mt-1'>
-          {["Build GTA VI FROM SCRATCH" , "BUILD YOUR OWN LLM" , "EXPLAIN DJIKISTRA ALGORITHM"].map((s) => (
-            <button className='text-[12px] text-slate-400 bg-white/[0.04] border border-white/[0.07] px-3 py-1.5 rounded-lg hover:bg-white/[0.08] hover:text-slate-200 transition-colors duration-150 cursor-pointer'>
-              {s}
-            </button>
-          ))}
+            {["Build GTA VI FROM SCRATCH", "BUILD YOUR OWN LLM", "EXPLAIN DJIKISTRA ALGORITHM"].map((s) => (
+              <button key={s} className='text-[12px] text-slate-400 bg-white/[0.04] border border-white/[0.07] px-3 py-1.5 rounded-lg hover:bg-white/[0.08] hover:text-slate-200 transition-colors duration-150 cursor-pointer'>
+                {s}
+              </button>
+            ))}
           </div>
         </div>
       ) :
-        <div>
-            {messages.map((msg, i) => (
-              <div> 
-                <MessageBubble role={msg?.role} content={msg?.content} />
-              </div>
-            ))}
+        <div className="flex flex-col gap-5">
+          {messages.map((msg) => (
+            <MessageBubble
+              key={msg._id}
+              role={msg?.role}
+              content={msg?.content}
+              images={msg?.images || []} 
+            />
+          ))}
         </div>
 
       }

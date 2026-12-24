@@ -5,7 +5,7 @@ import express from 'express'
 import connectDB from './config/db.js'
 import cookieParser from 'cookie-parser'
 import cors from 'cors'
-import router from './routes/agent.routes.js'
+import agentRouter from './routes/agent.routes.js'
 
 
 const port = process.env.PORT
@@ -19,7 +19,7 @@ app.use(cors({
 
 
 app.use(express.json())
-app.use("/", router)
+app.use("/", agentRouter)
 
 app.get("/", (req,res)=> {
     res.json({message: "hello from agent"})
