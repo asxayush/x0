@@ -35,7 +35,9 @@ export const getConversation = async (req, res) => {
 export const updateConversation = async (req, res) => {
     try {
         const {id, title} = req.body
-        const conversation = await Conversation.findById(id, {
+        const conversation = await Conversation.findOneAndUpdate({
+            _id: id
+        }, {
             title
         })
 

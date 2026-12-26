@@ -8,7 +8,7 @@ import { setMessages } from '../redux/messageSlice.js'
 
 function ChatArea({ onOpenSidebar }) {
 
-  const {selectedConversation} = useSelector(state=>state.conversation)
+ const {selectedConversation} = useSelector(state=>state.conversation)
  const dispatch = useDispatch()
 
   useEffect(() => {
@@ -17,7 +17,7 @@ function ChatArea({ onOpenSidebar }) {
       
 
       if(selectedConversation){
-        if(selectedConversation.title=="New Conversation") return
+        // if(selectedConversation.title=="New Conversation") return
         const data =  await getMessages(selectedConversation?._id)
         dispatch(setMessages(data))
       }

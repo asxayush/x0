@@ -16,27 +16,45 @@ function SideBar({ isMobileOpen, onClose }) {
   const { conversations, selectedConversation } = useSelector(state => state.conversation)
   const { userData } = useSelector(state => state.user)
   useEffect(() => {
-    const getConv = async () => {
-      const data = await getConversation()
-      dispatch(setConversations(data))
+    let isCurrent = true
+
+    if (!userData?._id) {
+      dispatch(setConversations([]))
+      return () => {
+        isCurrent = false
+      }
     }
+
+    const getConv = async () => {
+      try {
+        const data = await getConversation()
+        if (isCurrent) dispatch(setConversations(data))
+      } catch (error) {
+        console.error("Failed to load conversations:", error)
+      }
+    }
+
     getConv()
-  }, [userData?._id])
 
-const handleCreateConversation = async () => {
+    return () => {
+      isCurrent = false
+    }
+  }, [dispatch, userData?._id])
+
+  const handleCreateConversation = async () => {
     try {
-        const data = await createConversation();
+      const data = await createConversation();
 
-        console.log("New conversation:", data);
+      console.log("New conversation:", data);
 
-        dispatch(addConversation(data));
-        dispatch(setSelectedConversation(data));
-        onClose();
+      dispatch(addConversation(data));
+      dispatch(setSelectedConversation(data));
+      onClose();
 
     } catch (error) {
-        console.error("Failed to create conversation:", error);
+      console.error("Failed to create conversation:", error);
     }
-}
+  }
   if (collapsed && !isMobileOpen) {
     return (
       <div className='hidden md:flex flex-col items-center w-[56px] h-screen bg-[#0d0f14] border-r border-white/[0.06] py-4 gap-1 shrink-0'>
@@ -52,7 +70,7 @@ const handleCreateConversation = async () => {
           <PlusIcon size={17} />
         </button>
 
-        <div className='flex-1 overflow-y-autopx-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+        <div className='min-h-0 flex-1 overflow-y-auto px-2.5 pb-2'>
           {conversations.map((conv, id) => {
             const isActive = selectedConversation?._id === conv?._id
             console.log("conversations:", conversations)
@@ -139,7 +157,7 @@ const handleCreateConversation = async () => {
         {conversations.length == 0
           ?
           <div className='px-5 pt-4 pb-1.5 text-[10.5px] font-semibold uppercase tracking-widest text-slate-600'>
-            No Recent Convo
+            No Recent Conversations
           </div>
           :
           (
@@ -149,7 +167,7 @@ const handleCreateConversation = async () => {
           )
 
         }
-        <div className='flex-1 overflow-y-autopx-2.5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+        <div className='min-h-0 flex-1 overflow-y-auto px-2.5 pb-2'>
           {conversations.map((conv, _id) => {
             const isActive = selectedConversation?._id === conv?._id
             return (

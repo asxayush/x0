@@ -50,7 +50,7 @@ function ChatList() {
       const payload = {
         prompt: value.trim(),
         conversationId: conversation?._id,
-        agent:selectedAgent.toLowerCase()
+        agent: selectedAgent.toLowerCase()
       };
 
       console.log("Sending payload:", payload);
@@ -60,7 +60,7 @@ function ChatList() {
 
       const data = await sendMessage(payload);
 
-      dispatch(addMessages({ role: "assistant", content: data.answer, images:data.images }))
+      dispatch(addMessages({ role: "assistant", content: data.answer, images: data.images }))
 
       console.log("AI Response:", data);
 
@@ -128,14 +128,14 @@ function ChatList() {
             const isActive = selectedAgent == agent.label
             const Icon = agent.Icon
             return (
-              <div 
-              onClick={() => setSelectedAgent(agent.label)}
-              className={` flex cursor-pointer shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium border transition-all
+              <div
+                onClick={() => setSelectedAgent(agent.label)}
+                className={` flex cursor-pointer shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium border transition-all
             ${isActive ? "bg-gradient-to-r from-indigo-500 to-violet-600 text-white border-transparent shadow-[0_1px_8px_rgba(99,102,241,.35)]"
-                  :
+                    :
 
-                  "bg-white/[0.03] text-slate-400 border-white/[0.06] hover:bg-white/[0.07]"
-                }
+                    "bg-white/[0.03] text-slate-400 border-white/[0.06] hover:bg-white/[0.07]"
+                  }
             `}>
 
                 <BotIcon size={14}
@@ -155,6 +155,12 @@ function ChatList() {
         </div>
         <textarea
           onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault()
+              handleSendMessage()
+            }
+          }}
           value={value}
           placeholder='Ask Anything...'
           className="w-full bg-transparent outline-none resize-none text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
